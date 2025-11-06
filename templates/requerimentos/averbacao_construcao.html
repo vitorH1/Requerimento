@@ -205,7 +205,7 @@
             <div class="observations">
                 <p><strong>Observações:</strong></p>
                 <ol>
-                    <li>Reconhecer a(s) firma(s) do(a)(s) requerente(s).</li>
+                   <!-- <li>Reconhecer a(s) firma(s) do(a)(s) requerente(s).</li>-->
                     <li>Tratando-se de requerimento formalizado por Pessoa Jurídica deverá ser feita prova da capacidade do signatário em representar a empresa juntando cópias autenticadas de seu contrato social e respectivas alterações, bem como certidão simplificada da Junta Comercial (atualizada), e respectivo instrumento de procuração quando for o caso.</li>
                     <li>Juntar habite-se original ou certidão da Prefeitura do Município, atestando a conclusão da obra.</li>
                     <li>Deverá ser feita prova do valor venal da construção para o exercício através de juntada da certidão Municipal de valor venal.</li>
@@ -231,6 +231,7 @@
 {% endblock %}
 
 {% block scripts %}
+<script src="{% static 'js/cliente_autofill.js' %}"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
 <script src="{% static 'js/validacoes.js' %}"></script>

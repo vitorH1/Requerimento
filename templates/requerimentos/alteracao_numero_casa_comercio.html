@@ -156,12 +156,12 @@
                     <span id="assinatura-preenchida" ></span>
                 </div>
             </div>
-            <div class="observations">
+           <!-- <div class="observations">
                 <p><strong>Obs:</strong></p>
                 <ol>
                     <li>Reconhecer firma do(a) requerente ou assinar o requerimento na presença de oficial do cartório.</li>
                 </ol>
-            </div>
+            </div> -->
             <div class="no-print" style="display: flex; justify-content: center; gap: 10px; margin-top: 1rem;">
                 <button type="button" class="btn btn-primary" onclick="printRequerimento()">Imprimir</button>
                 <button type="submit" class="btn btn-primary">Cadastrar</button>
@@ -180,6 +180,7 @@
 {% endblock %}
 
 {% block scripts %}
+    <script src="{% static 'js/cliente_autofill.js' %}"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
     <script src="{% static 'js/validacoes.js' %}"></script>

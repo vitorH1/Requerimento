@@ -1,0 +1,116 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Requerimentos{% endblock %}
+
+{% block styles %}
+    <link rel="stylesheet" href="{% static 'css/requerimentos_form.css' %}">
+    <link rel="stylesheet" href="{% static 'css/requerimentos_override.css' %}">
+    <style>
+    @media print {
+      html, body {
+        height: auto !important;
+        min-height: 100% !important;
+        width: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        box-sizing: border-box !important;
+      }
+      .container {
+        width: 100% !important;
+        max-width: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        page-break-after: always;
+      }
+      .form-wrapper {
+        width: 100% !important;
+        max-width: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+      }
+      .form-row, .form-footer, .observations, .print-date-row {
+        page-break-inside: avoid;
+      }
+      .no-print {
+        display: none !important;
+      }
+    }
+    </style>
+{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="header-bar">
+        <h1>ROTEIRO DO ADQUIRENTE</h1>
+    </div>
+
+    <div class="form-wrapper">
+        <div class="form-header">
+            <h2>Modelo de Requerimento ao Cartorio de Registro de Imoveis </h2>
+        </div>
+
+            <div style="margin-top: 32px; margin-bottom: 32px;">
+                <strong>Documentos a reunir:</strong>
+                <ul style="list-style-type: none; padding-left: 0;">
+                    <li><input type="checkbox" name="req_formal"> Requerimento formal ao Oficial de Registro de Imóveis</li>
+                    <li><input type="checkbox" name="memorial"> Memorial descritivo (PDF impresso e digital)</li>
+                    <li><input type="checkbox" name="planta"> Planta georreferenciada assinada pelo responsável técnico</li>
+                    <li><input type="checkbox" name="art"> ART com comprovante de registro</li>
+                    <li><input type="checkbox" name="incra"> Certificação do INCRA (se imóvel rural)</li>
+                    <li><input type="checkbox" name="ccir_nirf_car"> CCIR, NIRF, CAR (se imóvel rural)</li>
+                    <li>Arquivos digitais:</li>
+                    <ul style="margin-left: 24px;">
+                        <li><input type="checkbox" name="shapefile"> .shp, .shx, .dbf, .prj (formato shapefile)</li>
+                        <li><input type="checkbox" name="kml"> .kml (Google Earth, opcional)</li>
+                        <li><input type="checkbox" name="gml"> .gml (formato INCRA)</li>
+                        <li><input type="checkbox" name="planilha"> Planilha de vértices (.txt ou .csv)</li>
+                    </ul>
+                </ul>
+                <hr>
+                <strong>Orientações:</strong>
+                <ul>
+                    <li>Confirmar se o imóvel já consta no <strong>SIG-RI</strong>.</li>
+                    <li>Solicitar a validação técnica no <strong>SIG-RI</strong> junto ao cartório.</li>
+                    <li>Corrigir pendências se necessário.</li>
+                    <li>Requerer a averbação da nova descrição georreferenciada na matrícula.</li>
+                    <li>Solicitar atualização do sistema ONR/IERI-e com a nova geometria.</li>
+                </ul>
+            </div>
+           
+
+           
+
+            <div class="no-print" style="display: flex; justify-content: center; gap: 10px; margin-top: 1rem;">
+                <button type="button" class="btn btn-primary" onclick="printRequerimento()">Imprimir</button>
+                
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- Modal de sucesso -->
+<div id="modalSucesso" class="modal">
+    <div class="modal-content">
+        <p id="mensagemModal">Cadastro salvo com sucesso!</p>
+        <button onclick="fecharModal()" class="btn-modal-ok">OK</button>
+    </div>
+</div>
+
+
+{% endblock %}
+
+{% block scripts %}
+  
+    <script>
+      function printRequerimento() {
+        window.print();
+      }
+      document.addEventListener('DOMContentLoaded', function() {
+        var btn = document.querySelector('button[onclick="printRequerimento()"]');
+        if (btn) {
+          btn.addEventListener('click', printRequerimento);
+        }
+      });
+    </script>
+{% endblock %}

@@ -138,7 +138,7 @@
                 <p><strong>Obs:</strong></p>
                 <ol>
                     <li>A(s) cópia(s) deverá(ão) ser autenticada(s).</li>
-                    <li>Deverá ser reconhecida a firma do(a) requerente.</li>
+                   <!-- <li>Deverá ser reconhecida a firma do(a) requerente.</li>-->
                     <li>
                         É necessário anexar o(s) documento(s) comprobatório(s), conforme o caso.
                         Após análise pelo escrevente, o título poderá estar sujeito à nota devolutiva
@@ -169,6 +169,7 @@
 {% endblock %}
 
 {% block scripts %}
+    <script src="{% static 'js/cliente_autofill.js' %}"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
     <script src="{% static 'js/validacoes.js' %}"></script>

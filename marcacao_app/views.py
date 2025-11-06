@@ -336,6 +336,20 @@ def listar_declaracoes(request):
             "descricao": "Declaração para primeira aquisição de imóvel residencial com redução de emolumentos.",
             "icone": "<img width='35' height='35' src='https://img.icons8.com/ios/50/signing-a-document.png' alt='signing-a-document'/>",
             "url": reverse("primeira_aquisicao_imobiliaria")
+        },
+        {
+            "id": "roteiro_advogado",
+            "nome": "Roteiro Do Adquirente",
+            "descricao": "Checklist de documentos e orientações para entrega ao cartório.",
+            "icone": "<img width='35' height='35' src='https://img.icons8.com/ios/50/checklist.png' alt='checklist'/>",
+            "url": reverse("roteiro_advogado")
+        },
+        {
+            "id": "ficha_tecnica_protocolo",
+            "nome": "Ficha Técnica de Protocolo",
+            "descricao": "Checklist de itens para protocolo e validação no SIG-RI.",
+            "icone": "<img width='35' height='35' src='https://img.icons8.com/ios/50/task.png' alt='task'/>",
+            "url": reverse("ficha_tecnica_protocolo")
         }
     ]
     return render(request, "declaracoes/listar_declaracoes.html", {"declaracoes": declaracoes})
@@ -344,3 +358,11 @@ def listar_declaracoes(request):
 
 def primeira_aquisicao_imobiliaria(request):
     return render(request, "declaracoes/primeira_aquisicao_imobiliaria.html")
+
+
+
+def roteiro_advogado(request):
+    return render(request, 'declaracoes/roteiro_advogado.html')
+
+def ficha_tecnica_protocolo(request):
+    return render(request, 'declaracoes/ficha_tecnica_protocolo.html')

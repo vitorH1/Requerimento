@@ -130,7 +130,7 @@
                 <p><strong>Obs:</strong></p>
                 <ol>
                     <li>As xerox devem ser autenticadas</li>
-                    <li>Reconhecer a firma do(a) requerente ou assinar o requerimento perante oficial do cartório</li>
+                   <!-- <li>Reconhecer a firma do(a) requerente ou assinar o requerimento perante oficial do cartório</li>-->
                 </ol>
             </div>
             <div class="no-print" style="display: flex; justify-content: center; gap: 10px; margin-top: 1rem;">
@@ -151,6 +151,7 @@
 {% endblock %}
 
 {% block scripts %}
+<script src="{% static 'js/cliente_autofill.js' %}"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
 <script src="{% static 'js/validacoes.js' %}"></script>

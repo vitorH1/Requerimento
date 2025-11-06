@@ -132,7 +132,7 @@
                 <ol>
                     <li>Anexar certidão(ões) de óbito, com cópias autenticadas ou acompanhadas do original para conferência.</li>
                     <li>Apresentar a certidão de avaliação do imóvel emitida pelo órgão competente (quando necessária para fins fiscais).</li>
-                    <li>O requerimento deverá ter firma reconhecida ou ser assinado na presença de um(a) oficial(a) do cartório, mediante apresentação de documento oficial com foto.</li>
+                  <!--  <li>O requerimento deverá ter firma reconhecida ou ser assinado na presença de um(a) oficial(a) do cartório, mediante apresentação de documento oficial com foto.</li>-->
                     <li>Apresentar documentos pessoais do(a) requerente e dos usufrutuários envolvidos (RG e CPF).</li>
                     <li>Após o protocolo, os documentos serão analisados e, caso necessário, poderão ser feitas exigências complementares, como recolhimento de ITCD ou retificações.</li>
                     <li>Somente atos que impliquem modificação de direitos reais são passíveis de averbação no registro imobiliário.</li>
@@ -178,6 +178,7 @@
 {% endblock %}
 
 {% block scripts %}
+<script src="{% static 'js/cliente_autofill.js' %}"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
 <script src="{% static 'js/validacoes.js' %}"></script>

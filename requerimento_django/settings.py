@@ -79,7 +79,7 @@ DATABASES = {
         'ENGINE': 'django.db.backends.postgresql',
         'NAME': 'requerimentodb',  # Alterado de requerimentodb2
         'USER': 'postgres',
-        'PASSWORD': 'admin12',
+        'PASSWORD': 'admin',
         'HOST': 'localhost',
         'PORT': '5432',
         'OPTIONS': {

@@ -1,0 +1,213 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Requerimentos{% endblock %}
+
+{% block styles %}
+    <link rel="stylesheet" href="{% static 'css/requerimentos_form.css' %}">
+    <link rel="stylesheet" href="{% static 'css/requerimentos_override.css' %}">
+    <style>
+    @media print {
+      html, body {
+        height: auto !important;
+        min-height: 100% !important;
+        width: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        box-sizing: border-box !important;
+      }
+      .container {
+        width: 100% !important;
+        max-width: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        page-break-after: always;
+      }
+      .form-wrapper {
+        width: 100% !important;
+        max-width: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+      }
+      .form-row, .form-footer, .observations, .print-date-row {
+        page-break-inside: avoid;
+      }
+      .no-print {
+        display: none !important;
+      }
+    }
+    </style>
+{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="header-bar">
+        <h1>Georreferenciamento</h1>
+    </div>
+
+    <div class="form-wrapper">
+        <div class="form-header">
+            <h2>REQUERIMENTO – Georreferenciamento</h2>
+            <h3>ILUSTRÍSSIMA OFICIALA DE REGISTRO DE IMÓVEIS DE MONTE CARMELO-MG</h3>
+        </div>
+
+        <!-- Rest of your form content -->
+        <form id="form-cadastro">
+            <div class="form-row">
+                <div class="half">
+                    <label for="nome">Nome:</label>
+                    <input type="text" name="nome" id="nome" class="form-control" >
+                </div>
+                <div class="half">
+                    <label for="rg">RG:</label>
+                    <input type="text" name="rg" id="rg" class="form-control" >
+                </div>
+            </div>
+            <div class="form-row">
+                <div class="half">
+                    <label for="cpf">CPF (MF):</label>
+                    <input type="text" name="cpf" id="cpf" class="form-control" required>
+                </div>
+                <div class="half">
+                    <label for="telefone">Whatsapp/Telefone:</label>
+                    <input type="text" name="telefone" id="telefone" class="form-control" >
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div style="flex: 1;">
+                    <label for="nacionalidade">Nacionalidade:</label>
+                    <input type="text" name="nacionalidade" id="nacionalidade" class="form-control" >
+                </div>
+                <div style="flex: 1;">
+                    <label for="estado_civil">Estado Civil:</label>
+                    <input type="text" name="estado_civil" id="estado_civil" class="form-control" >
+                </div>
+                <div style="flex: 1;">
+                    <label for="profissao">Profissão:</label>
+                    <input type="text" name="profissao" id="profissao" class="form-control" >
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div style="flex: 2;">
+                    <label for="endereco">Residente e domiciliado(a) na Av. /Rua /AL:</label>
+                    <input type="text" name="endereco" id="endereco" class="form-control" >
+                </div>
+                <div style="flex: 0.2;">
+                    <label for="numero">Nº:</label>
+                    <input type="text" name="numero" id="numero" class="form-control" >
+                </div>
+                <div style="flex: 1;">
+                    <label for="complemento">Complemento:</label>
+                    <input type="text" name="complemento" id="complemento" class="form-control" >
+                </div>
+                <div style="flex: 1;">
+                    <label for="bairro">Bairro:</label>
+                    <input type="text" name="bairro" id="bairro" class="form-control" >
+                </div>
+            </div>
+
+            <div class="form-row">
+
+                <div style="flex: 1;">
+                    <label for="cidade">Cidade:</label>
+                    <input type="text" name="cidade" id="cidade" class="form-control" >
+                </div>
+
+                <div style="flex: 0.2;">
+                    <label for="uf">UF:</label>
+                    <select name="uf" id="uf" class="form-control" >
+                        <option value="">Selecione</option>
+                        <option value="MG">MG</option>
+                        <option value="SP">SP</option>
+                    </select>
+                </div>
+
+                <div style="flex: 1;">
+                    <label for="email">Email:</label>
+                    <input type="email" name="email" id="email" class="form-control" >
+                </div>
+            </div>
+
+            <div style="margin-top: 32px; margin-bottom: 32px;">
+                <strong>DOS FATOS</strong><br>
+                O(a) requerente é legítimo(a) titular do imóvel registrado sob a matrícula nº <input type="text" name="matricula_fatos" class="form-control" style="width:120px;display:inline;"> deste Cartório, localizado no município de <input type="text" name="cidade_fatos" class="form-control" style="width:120px;display:inline;">, com área total de <input type="text" name="area" class="form-control" style="width:100px;display:inline;"> m² / hectares, conforme documentos já constantes no registro.<br><br>
+                Em atendimento às exigências do Provimento CNJ nº 195/2025, que dispõe sobre a modernização do registro de imóveis com base em dados geoespaciais, apresenta-se o presente requerimento para:<br>
+                <ul>
+                    <li>Averbação do <strong>memorial descritivo georreferenciado</strong>;</li>
+                    <li>Atualização da planta do imóvel no <strong>SIG-RI</strong>;</li>
+                </ul>
+            </div>
+            <div style="margin-bottom: 32px;">
+                <strong>DOS DOCUMENTOS ANEXOS</strong><br>
+                Anexamos ao presente requerimento os seguintes documentos:<br>
+                <ol>
+                    <li>Memorial descritivo georreferenciado, em PDF, assinado por profissional habilitado;</li>
+                    <li>Planta topográfica georreferenciada;</li>
+                    <li>ART (Anotação de Responsabilidade Técnica);</li>
+                    <li>Certificação do INCRA (se imóvel rural);</li>
+                    <li>Documentos complementares:<br>
+                        &nbsp;&nbsp;CCIR nº <input type="text" name="ccir" class="form-control" style="width:120px;display:inline;"> <br>
+                        &nbsp;&nbsp;NIRF nº <input type="text" name="nirf" class="form-control" style="width:120px;display:inline;"> <br>
+                        &nbsp;&nbsp;CAR nº <input type="text" name="car" class="form-control" style="width:120px;display:inline;">
+                    </li>
+                    <li>Arquivos digitais em mídia anexada:<br>
+                        &nbsp;&nbsp;Formato SHP (com arquivos .shp, .shx, .dbf, .prj);<br>
+                        &nbsp;&nbsp;Arquivo KML ou GML;<br>
+                        &nbsp;&nbsp;Planilha de vértices (formato TXT/CSV).
+                    </li>
+                </ol>
+            </div>
+            <div style="margin-bottom: 32px;">
+                <strong>DO PEDIDO</strong><br>
+                Diante do exposto, requer:<br>
+                a) A análise e validação técnica dos documentos apresentados, com conferência no SIG-RI;<br>
+                b) A averbação do novo memorial descritivo e planta georreferenciada na matrícula nº <input type="text" name="matricula_pedido" class="form-control" style="width:120px;display:inline;">;<br>
+                c) A atualização dos dados no sistema do ONR e integração ao IERI-e, conforme previsto no Provimento CNJ nº 195/2025;<br>
+                d) Caso haja alguma pendência, que seja oportunizado prazo para complementação documental.<br>
+               
+            </div>
+
+            <p style="text-align: center;font-size: 12PX;margin-bottom: 30PX;">Termos em que, P. Deferimento</p>
+            <div class="row mb-3 print-date-row" style="text-align: center;">
+                <div class="col-md-12">
+                    <p id="cidade-data" class="form-control-plaintext"></p>
+                </div>
+            </div>
+            <div class="form-footer">
+                <div class="signature-line">
+                    <hr>
+                    <span id="assinatura-preenchida"></span>
+                </div>
+            </div>
+           
+
+            <div class="no-print" style="display: flex; justify-content: center; gap: 10px; margin-top: 1rem;">
+                <button type="button" class="btn btn-primary" onclick="printRequerimento()">Imprimir</button>
+                <button type="submit" class="btn btn-primary">Cadastrar</button>
+                <button type="button" class="btn btn-primary" id="btn-enviar-email">Enviar Email</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- Modal de sucesso -->
+<div id="modalSucesso" class="modal">
+    <div class="modal-content">
+        <p id="mensagemModal">Cadastro salvo com sucesso!</p>
+        <button onclick="fecharModal()" class="btn-modal-ok">OK</button>
+    </div>
+</div>
+
+{% endblock %}
+
+{% block scripts %}
+    <script src="{% static 'js/cliente_autofill.js' %}"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <script src="{% static 'js/validacoes.js' %}"></script>
+    <script src="{% static 'js/upload_pdf.js' %}"></script>
+    <script src="{% static 'js/enviar_pdf_email.js' %}"></script>
+    <script src="{% static 'js/requerimentos_form.js' %}"></script>
+{% endblock %}

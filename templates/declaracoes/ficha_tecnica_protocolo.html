@@ -1,0 +1,167 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Requerimentos{% endblock %}
+
+{% block styles %}
+    <link rel="stylesheet" href="{% static 'css/requerimentos_form.css' %}">
+    <link rel="stylesheet" href="{% static 'css/requerimentos_override.css' %}">
+    <style>
+    @media print {
+      html, body {
+        height: auto !important;
+        min-height: 100% !important;
+        width: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        box-sizing: border-box !important;
+      }
+      .container {
+        width: 100% !important;
+        max-width: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        page-break-after: always;
+      }
+      .form-wrapper {
+        width: 100% !important;
+        max-width: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+      }
+      .form-row, .form-footer, .observations, .print-date-row {
+        page-break-inside: avoid;
+      }
+      .no-print {
+        display: none !important;
+      }
+    }
+    </style>
+{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="header-bar">
+        <h1>Ficha Técnica do Protocolo no cartorio</h1>
+    </div>
+
+    <div class="form-wrapper">
+        <div class="form-header">
+            <h2>Ficha Técnica do Protocolo no cartorio</h2>
+        </div>
+
+            <table style="width:100%;margin-top:32px;margin-bottom:32px;border-collapse:collapse;">
+                <thead>
+                    <tr>
+                        <th style="text-align:left;padding:4px 8px;">Item</th>
+                        <th style="text-align:center;padding:4px 8px;">Preenchido/Anexado?</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Requerimento formal ao cartório</td>
+                        <td style="text-align:center;">
+                            <input type="checkbox" name="req_formal_sim"> Sim
+                            <input type="checkbox" name="req_formal_nao"> Não
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><em>Memorial descritivo (PDF)</em></td>
+                        <td style="text-align:center;">
+                            <input type="checkbox" name="memorial_sim"> Sim
+                            <input type="checkbox" name="memorial_nao"> Não
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>Planta georreferenciada (assinada)</td>
+                        <td style="text-align:center;">
+                            <input type="checkbox" name="planta_sim"> Sim
+                            <input type="checkbox" name="planta_nao"> Não
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>ART (Anotação de Responsabilidade Técnica)</td>
+                        <td style="text-align:center;">
+                            <input type="checkbox" name="art_sim"> Sim
+                            <input type="checkbox" name="art_nao"> Não
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>Certificacao do INCRA(se imóvel rural)</td>
+                        <td style="text-align:center;">
+                            <input type="checkbox" name="incra_sim"> Sim
+                            <input type="checkbox" name="incra_nao"> Não
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>CCIR (Cadastro Rural)</td>
+                        <td style="text-align:center;">
+                            <input type="checkbox" name="ccir_sim"> Sim
+                            <input type="checkbox" name="ccir_nao"> Não
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>NIRF</td>
+                        <td style="text-align:center;">
+                            <input type="checkbox" name="nirf_sim"> Sim
+                            <input type="checkbox" name="nirf_nao"> Não
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>CAR (Cadastro Ambiental Rural)</td>
+                        <td style="text-align:center;">
+                            <input type="checkbox" name="car_sim"> Sim
+                            <input type="checkbox" name="car_nao"> Não
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>Arquivos digitais (SHP, KML, TXT, etc.)</td>
+                        <td style="text-align:center;">
+                            <input type="checkbox" name="arquivos_sim"> Sim
+                            <input type="checkbox" name="arquivos_nao"> Não
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>Validação no SIG-RI concluída</td>
+                        <td style="text-align:center;">
+                            <input type="checkbox" name="sigri_sim"> Sim
+                            <input type="checkbox" name="sigri_nao"> Não
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="no-print" style="display: flex; justify-content: center; gap: 10px; margin-top: 1rem;">
+                <button type="button" class="btn btn-primary" onclick="printRequerimento()">Imprimir</button>
+                
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- Modal de sucesso -->
+<div id="modalSucesso" class="modal">
+    <div class="modal-content">
+        <p id="mensagemModal">Cadastro salvo com sucesso!</p>
+        <button onclick="fecharModal()" class="btn-modal-ok">OK</button>
+    </div>
+</div>
+
+
+
+{% endblock %}
+
+{% block scripts %}
+  
+    <script>
+      function printRequerimento() {
+        window.print();
+      }
+      document.addEventListener('DOMContentLoaded', function() {
+        var btn = document.querySelector('button[onclick="printRequerimento()"]');
+        if (btn) {
+          btn.addEventListener('click', printRequerimento);
+        }
+      });
+    </script>
+{% endblock %}

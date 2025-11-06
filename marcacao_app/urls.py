@@ -17,5 +17,7 @@ urlpatterns = [
     path('texto-requerimento/<int:chave>/', views.detalhar_texto_requerimento, name='detalhar_texto_requerimento'),
     path('declaracoes/', views.listar_declaracoes, name='listar_declaracoes'),
     path('declaracoes/primeira-aquisicao-imobiliaria/', views.primeira_aquisicao_imobiliaria, name='primeira_aquisicao_imobiliaria'),
+    path('declaracoes/roteiro_advogado/', views.roteiro_advogado, name='roteiro_advogado'),
+    path('declaracoes/ficha_tecnica_protocolo/', views.ficha_tecnica_protocolo, name='ficha_tecnica_protocolo'),
     path("__reload__/", include("django_browser_reload.urls")),
 ]
